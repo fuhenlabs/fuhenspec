@@ -1,0 +1,12 @@
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+
+  stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+info: checking for self-update (current version: 1.29.4)
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+   Compiling proc-macro2 v1.0.107
+    Checking unicode-ident v1.0.27
+   Compiling quote v1.0.47
+    Checking syn v2.0.119
+    Checking fuhenspec-derive v0.1.0 (/project/crates/fuhenspec-derive)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.32s

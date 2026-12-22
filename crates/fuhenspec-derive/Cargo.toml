@@ -1,0 +1,57 @@
+[package]
+name = "fuhenspec-derive"
+version = "0.1.1"
+description = "Proc-macro that derives the additive-evolution versioning contract on wire types: `VERSION`, `RANGE` and `API`, plus a `From<Previous>` that maps fields by name. The generated code stays `no_std`-clean — only field reads, clones and `Default`."
+keywords = ["derive", "proc-macro", "serde", "versioning", "no_std"]
+categories = ["development-tools::procedural-macro-helpers", "encoding"]
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenspec"
+documentation = "https://docs.rs/fuhenspec-derive"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[lib]
+proc-macro = true
+
+# Versions already present in the workspace Cargo.lock (verified 2026-12-22):
+# proc-macro2 1.0.107, quote 1.0.47, syn 3.0.10, proc-macro-crate 3.5.0.
+# Only this proc-macro crate sees them; the generated code is no_std (field
+# reads and clones plus Default::default() — no alloc, no std).
+[dependencies]
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.10", features = ["derive"] }
+# Resolves which crate the consumer imports the contract from (direct
+# `fuhenspec` or the `fuhenspec-compat` facade), so the generated paths are
+# valid under both and under a renamed dependency.
+proc-macro-crate = "3.5.0"
+
+[dev-dependencies]
+fuhenspec = { path = "../fuhenspec" }
+trybuild = "1.0.128"
+
+# No `[features]` table: this crate is one concrete implementation of a single
+# derive, so there is no capability to switch on and no selector to name. The
+# classification is empty by construction and lives in `src/features_catalog/`.
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+features = []

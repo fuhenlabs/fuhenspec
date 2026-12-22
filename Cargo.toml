@@ -1,0 +1,34 @@
+# fuhenspec workspace — the wire contracts (Command/CommandOutput, the
+# `Versioned` framework and the network contracts). Its own workspace root so
+# the three crates keep workspace inheritance for `edition` (every crate declares
+# its own `license` and `version`) and so a build
+# of one tree does not drag
+# this one in. Outgoing path deps keep resolving into the other trees by path
+# — those crates stay where they are.
+[workspace]
+resolver = "2"
+members = [
+    # Contracts + framework (no_std + alloc): serde-only, zero transport deps.
+    "crates/fuhenspec",
+    # proc-macro `Versioned` — syn/quote/proc-macro2 live ONLY here; the
+    # generated code stays no_std.
+    "crates/fuhenspec-derive",
+    # Semver of the wire: golden files + layout pinning + fuzz in tests/wire.rs.
+    "crates/fuhenspec-compat",
+]
+
+[workspace.package]
+edition = "2024"
+# No `license` here on purpose: each crate declares its own, so a sibling with a
+# different licence inherits nothing it did not ask for.
+# No `version` here on purpose: every crate declares its own — a version step
+# follows the API of the crate that takes it, not the workspace. A default here
+# would be a field no member reads.
+
+# Release profile for this tree: fail
+# loudly on arithmetic overflow instead of wrapping silently in production.
+# Debug assertions are compiled out here, so no behaviour may live inside a
+# `debug_assert!` call.
+[profile.release]
+overflow-checks = true
+debug-assertions = false

@@ -1,0 +1,25 @@
+# The bare-metal plan for the 32-bit riscv `virt` machine, booted with no BIOS.
+#
+# The harness is `tests/baremetal.rs`, a `[[test]]` with `harness = false`:
+# a bare-metal target has no test runner, so the program *is* the test and
+# the sweep reads the `test result:` line it prints on the machine's
+# console. The args select that one test binary because the crate's other
+# test targets need `std` and cannot build for a bare-metal target.
+#
+# The runtime and the fidelity are declared because the register records
+# what ran: a row that named the host instead of the emulator would claim a
+# measurement that never happened.
+
+[plan]
+network = true
+program = "cargo"
+args = ["--test", "baremetal"]
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=2", "CARGO_TARGET_RISCV32IM_UNKNOWN_NONE_ELF_RUNNER=qemu-system-riscv32 -M virt -bios none -nographic -kernel", "CARGO_TARGET_RISCV32IMC_UNKNOWN_NONE_ELF_RUNNER=qemu-system-riscv32 -M virt -bios none -nographic -kernel", "CARGO_TARGET_RISCV32IMAC_UNKNOWN_NONE_ELF_RUNNER=qemu-system-riscv32 -M virt -bios none -nographic -kernel", "CARGO_TARGET_RISCV32IMAFC_UNKNOWN_NONE_ELF_RUNNER=qemu-system-riscv32 -M virt -bios none -nographic -kernel"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo"
+fidelity = "system-emulation"
+runtime = "qemu-system-riscv32"
+requires = ["tool:cargo", "tool:qemu-system-riscv32"]

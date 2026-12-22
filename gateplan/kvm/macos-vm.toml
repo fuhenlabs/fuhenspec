@@ -1,0 +1,16 @@
+# The macOS KVM guest's sweep plan — the only measurement recorded with it.
+#
+# The native sweeps derive their jobs from the suite in .fuhenaudit/platforms;
+# this plan records the actual system-emulation environment and stable toolchain.
+[plan]
+network = true
+program = "cargo"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=1", "RAYON_NUM_THREADS=1"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo"
+fidelity = "system-emulation"
+runtime = "macos-vm"

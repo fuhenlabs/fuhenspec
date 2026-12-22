@@ -1,0 +1,333 @@
+[catalogue]
+language = "rust"
+digest = "fnv1a64-7e57a1526af2abfa"
+date = "2026-12-10"
+tiers_schema = 2
+
+[[target]]
+name = "aarch64-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-sel4-microkit-minimal"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-sel4-microkit-minimal -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-hermit"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-unknown-hermit -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7a-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target armv7a-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv32imac-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target riscv32imac-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv32imafc-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target riscv32imafc-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target riscv64gc-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-hermit"
+state = "verified"
+tier = "T2"
+command = "cargo check --target riscv64gc-unknown-hermit -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64imac-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target riscv64imac-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-sel4"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-sel4 -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-haiku"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-haiku -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-hermit"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-hermit -Z build-std=core,alloc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec-compat 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "aarch64-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "aarch64-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "aarch64-sel4"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "aarch64-sel4-microkit-minimal"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "aarch64-sel4-microkit-minimal"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "aarch64-sel4-microkit-minimal"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "aarch64-unknown-hermit"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "aarch64-unknown-hermit"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "armv7a-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "armv7a-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "armv7a-sel4"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "riscv32imac-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "riscv32imac-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "riscv32imac-sel4"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "riscv32imafc-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "riscv32imafc-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "riscv32imafc-sel4"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "riscv64gc-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "riscv64gc-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "riscv64gc-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "riscv64gc-unknown-hermit"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "riscv64gc-unknown-hermit"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "riscv64imac-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "riscv64imac-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "riscv64imac-sel4"
+
+[[requirement]]
+name = "RUST_TARGET_PATH"
+why = "the target is described by a JSON spec in `.fuhenaudit/specs`"
+target = "x86_64-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "x86_64-sel4"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "x86_64-sel4"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "x86_64-unknown-haiku"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "x86_64-unknown-haiku"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "x86_64-unknown-hermit"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "x86_64-unknown-hermit"

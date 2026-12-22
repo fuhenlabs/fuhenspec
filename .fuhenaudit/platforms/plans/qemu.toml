@@ -1,0 +1,17 @@
+# RISC-V musl under qemu-user. The linker wrapper is an environment fact of this
+# checkout, so the plan names its absolute path (trybuild changes cwd).
+
+[plan]
+network = true
+program = "cargo"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_MUSL_LINKER=../../gateplan/tools/link-riscv64-musl.sh", "CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_MUSL_RUNNER=qemu-riscv64"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+wrapper = ["taskset", "-c", "0-5", "nice", "-n", "10"]
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "qemu-riscv64"
+requires = ["tool:cargo", "tool:qemu-riscv64", "tool:taskset", "tool:nice"]

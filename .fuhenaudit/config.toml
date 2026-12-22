@@ -1,0 +1,47 @@
+# fuhenaudit — the configuration this level declares.
+#
+# Only what this level DECIDES belongs in this file. A key that is absent takes the
+# default, and those defaults live in the binary: a default that changes arrives with
+# the binary, so nothing here is rewritten in place and no declaration can be lost.
+#
+# Level: workspace (`<workspace>/.fuhenaudit/config.toml`).
+#
+# >>> fuhenaudit reference — the binary writes this region; declare your keys below it
+# [paths] — the input directories this level declares.
+#   dir_custom_platform_specs = "<dir>"   the directory the target specifications
+#                              live in; relative values resolve against this level's
+#                              root. Declare it at one level — crate, workspace or
+#                              user — and nothing invents a default: a tree that
+#                              declares none has no specifications.
+#   dir_readme_templates = "<dir>"        the directory the README templates are
+#                              read from; default `.fuhenaudit/templates`.
+#   dir_readme_texts = "<dir>"            the directory the per-language README
+#                              texts are read from; default `.fuhenaudit/readmes`.
+#   dir_readme_assets = "<dir>"           the directory the README images live in;
+#                              default `.fuhenaudit/readmes/assets`. A badge is linked
+#                              only when it stays under the crate: a directory outside
+#                              it writes images that no README can reach.
+#
+# [policy] — the checks this level switches for the trees below it.
+#   features_catalog = true   a crate that declares `[features]` must ship its catalogue.
+#   jobs = true               a crate that declares a sweep plan must honour the rule.
+#   external_images = false   whether a README may reference an image outside the tree;
+#                             a link of text is not judged. Off by default: a published
+#                             README that fetches a picture depends on a service nobody
+#                             in this tree controls.
+#
+# [license] — the copyright and BUSL facts this level declares for the crates below it.
+#   copyright = "<holder>"            who holds the copyright; it is never invented.
+#   since = "YYYY-MM-DD"              the day the grant starts.
+#   licensor = "<name>"               BUSL: who grants the licence.
+#   licensed_work = "<name>"          BUSL: what the grant covers.
+#   additional_use_grant = "<text>"   BUSL: the additional-use grant.
+#   change_license = "<SPDX-id>"      BUSL: what it becomes on the change date.
+#   change_years = "<years 1 to 4>"   BUSL: years after `since`; the date is derived.
+#
+# <<< fuhenaudit reference
+
+[paths]
+dir_custom_platform_specs = ".fuhenaudit/specs"
+dir_readme_texts = ".fuhenaudit/readmes"
+

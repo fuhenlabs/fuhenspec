@@ -1,0 +1,40 @@
+# fuhenspec/crates/fuhenspec/deny.toml
+# cargo-deny licence policy for this crate (10 §10.3/§10.5). Only permissive
+# licences are admissible (10 §10.1); copyleft stays out by construction, so
+# any new copyleft dependency fails the check for the owner to review.
+#
+# The list is PRUNED TO THIS CRATE'S GRAPH: an allowance nobody consumes is
+# reported as `warning[license-not-encountered]`, so the file carries what
+# this graph measures and nothing else. Run from this crate's directory
+# (cargo-deny discovers this file) with cargo-deny 0.20.2:
+#
+#   cargo deny --all-features list
+#   cargo deny --all-features check licenses
+#
+# Measured on 2026-12-22: 3 licences, rc=0, 0 warnings.
+#
+# A dependency whose licence is not listed here fails the check on purpose: a
+# licence nobody has measured is not an allowance (10 §10.4). If 10 §10.3
+# already admits it, add it here; if it does not, the owner decides first.
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Advisories policy declared explicitly (D5, 2026-12-20): vulnerabilities are
+# always denied; yanked crates, unmaintained crates and unsoundness are
+# reported at the same level across every family.
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"

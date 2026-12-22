@@ -1,0 +1,17 @@
+# Windows MSVC through cargo-xwin and its cached SDK. Wine runs the produced
+# artifacts; the native Windows verifier limitation does not apply to this path.
+
+[plan]
+network = true
+program = "cargo-xwin"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "XWIN_CACHE_DIR=../../../.temporary/xwin-cache", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUNNER=wine", "CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=wine"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+wrapper = ["taskset", "-c", "0-5", "nice", "-n", "10"]
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo-xwin"
+fidelity = "user-emulation"
+runtime = "wine"
+requires = ["tool:cargo-xwin", "tool:wine", "tool:taskset", "tool:nice", "tool:cargo"]

@@ -1,0 +1,81 @@
+# The platform suite of this workspace: one default plan for the installed
+# targets and a `spec` plan for the targets that only build on nightly (seL4,
+# Hermit and Haiku). The default claims every target without a plan of its
+# own; the two plans never claim the same target.
+
+[suite]
+schema = 1
+default = "cargo"
+
+[[plan]]
+name = "cargo"
+file = "plans/cargo.toml"
+targets = ["x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "wasm32-unknown-unknown", "wasm32v1-none", "aarch64-apple-darwin", "aarch64-apple-ios", "aarch64-apple-ios-sim", "aarch64-pc-windows-msvc", "aarch64-unknown-freebsd", "armv7a-none-eabi", "armv7r-none-eabi", "i686-unknown-linux-gnu", "loongarch64-unknown-linux-gnu", "x86_64-apple-darwin", "x86_64-apple-ios", "x86_64-unknown-freebsd", "x86_64-unknown-none"]
+enabled = true
+
+[[plan]]
+name = "qemu"
+file = "plans/qemu.toml"
+targets = ["riscv64gc-unknown-linux-musl"]
+enabled = true
+
+[[plan]]
+name = "wine"
+file = "plans/wine.toml"
+targets = ["x86_64-pc-windows-gnu", "i686-pc-windows-gnu"]
+enabled = true
+
+[[plan]]
+name = "cross"
+file = "plans/cross.toml"
+targets = ["aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "armv7-unknown-linux-gnueabihf", "riscv64gc-unknown-linux-gnu", "s390x-unknown-linux-gnu", "powerpc64le-unknown-linux-gnu", "aarch64-linux-android", "x86_64-linux-android", "armv7-linux-androideabi", "i686-linux-android"]
+enabled = true
+
+[[plan]]
+name = "cargo-xwin"
+file = "plans/cargo-xwin.toml"
+targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]
+enabled = true
+
+[[plan]]
+name = "wasi"
+file = "plans/wasi.toml"
+targets = ["wasm32-wasip1", "wasm32-wasip2"]
+enabled = true
+
+
+[[plan]]
+name = "baremetal-arm"
+file = "plans/baremetal-arm.toml"
+targets = ["thumbv6m-none-eabi", "thumbv7m-none-eabi", "thumbv7em-none-eabihf", "thumbv8m.base-none-eabi", "thumbv8m.main-none-eabihf"]
+enabled = true
+
+[[plan]]
+name = "baremetal-aarch64"
+file = "plans/baremetal-aarch64.toml"
+targets = ["aarch64-unknown-none", "aarch64-unknown-none-softfloat"]
+enabled = true
+
+[[plan]]
+name = "baremetal-riscv64"
+file = "plans/baremetal-riscv64.toml"
+targets = ["riscv64gc-unknown-none-elf", "riscv64imac-unknown-none-elf"]
+enabled = true
+
+[[plan]]
+name = "baremetal-riscv32"
+file = "plans/baremetal-riscv32.toml"
+targets = ["riscv32im-unknown-none-elf", "riscv32imc-unknown-none-elf", "riscv32imac-unknown-none-elf", "riscv32imafc-unknown-none-elf"]
+enabled = true
+
+[[plan]]
+name = "baremetal-loongarch64"
+file = "plans/baremetal-loongarch64.toml"
+targets = ["loongarch64-unknown-none", "loongarch64-unknown-none-softfloat"]
+enabled = true
+
+[[plan]]
+name = "spec"
+file = "plans/spec.toml"
+targets = ["aarch64-sel4", "aarch64-sel4-microkit-minimal", "armv7a-sel4", "riscv32imac-sel4", "riscv32imafc-sel4", "riscv64gc-sel4", "riscv64imac-sel4", "x86_64-sel4", "aarch64-unknown-hermit", "riscv64gc-unknown-hermit", "x86_64-unknown-hermit", "x86_64-unknown-haiku"]
+enabled = true

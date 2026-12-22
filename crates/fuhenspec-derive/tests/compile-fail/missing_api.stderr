@@ -1,0 +1,8 @@
+error: `#[versioned(api = N)]` is required: every wire contract must declare the API family its envelopes carry
+  --> tests/compile-fail/missing_api.rs:8:1
+   |
+ 8 | / #[versioned(version = 1)]
+ 9 | | pub struct NoApi {
+10 | |     a: u32,
+11 | | }
+   | |_^

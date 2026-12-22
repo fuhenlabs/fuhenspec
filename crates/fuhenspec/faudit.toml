@@ -1,0 +1,95 @@
+# fuhenaudit — the configuration this crate declares.
+#
+# Only what this crate DECIDES belongs in this file. A key that is absent takes the
+# default, and those defaults live in the binary: a default that changes
+# arrives with the binary, so nothing here is rewritten in place and no declaration
+# can be lost by an update.
+#
+# >>> fuhenaudit reference — the binary writes this region; declare your keys below it
+# [rust] — the section this language reads, and no other sees.
+#   kind = `std`, `no_std`     REQUIRED. Declared by this crate, never inferred.
+#   std_in_tests = true         `std::` accepted inside `#[cfg(test)]`.
+#   entry_files = ["src/lib.rs"]     additive; each existing entry must declare.
+#   std_gate_features = ["std", "std-test", "std-dev"]   additive; exact names only.
+#
+# [limits]
+#   max_logic_lines_warning = 1000   logic lines per file before a warning.
+#   max_logic_lines_error = 1100     the hard limit: past it, the file is an error.
+#   max_line_width = 150            characters per line, warning only.
+#   max_depth = 6                 directory nesting; a deeper subtree is skipped, with a warning.
+#
+# [scan]
+#   roots = ["src"]     directories the code rules walk.
+#   ignored_dirs = ["vendor", "target", "generated"]   directory NAMES skipped wherever the walk meets them.
+#   ignored_files = []          file NAMES skipped wherever the walk meets them.
+#   safety_window = 1             lines above `unsafe` where `// SAFETY:` must sit.
+#   allow_window = 1              the same window for `// ALLOW:`.
+#   expect_min_message_chars = 6       shortest `.expect(...)` message accepted.
+#
+# [scan] forbidden lists — all ADDITIVE: a crate can add, never un-ban.
+#   forbidden_macros = ["panic!", "unreachable!", "unimplemented!", "todo!"]
+#   no_std_print_macros = ["println!", "print!", "eprintln!", "eprint!"]
+#   dangerous_fns = ["transmute(", "zeroed()", "core::ptr::read(", "std::ptr::read("]
+#   bad_expect_messages = ["", "should not fail", "unwrap", "ok"]
+#   lints_needing_justification = ["unsafe_code", "clippy::all", "clippy::pedantic"]
+#   no_std_banned_crates = ["lazy_static!", "once_cell::"]
+#   expect_allowed_receivers = ["self", "parser"]   the ONE replacement list: states its full set.
+#
+# [cargo]
+#   edition = "2024"                the edition the crate's manifest must declare.
+#
+# [planning]
+#   roots = ["src", "tests"]   separate from `[scan] roots`: test text is read for leftovers too.
+#   mode = "default"            `"default"` fails on a finding; `"planning"` warns.
+#   require_blocklist = true      an empty pattern set fails instead of passing.
+#   replace_defaults = false      true replaces the blocklist instead of appending.
+#   excluded = []               blocklist entries this crate retires, by name.
+#   ignored = []                literals allowlisted verbatim and in context.
+#
+# [[ignore.files]] and [[ignore.dirs]] — one table per exemption, with `path`, a
+#   mandatory `reason`, and the `skip_style` / `skip_forbidden` / `skip_no_std` /
+#   `skip_planning` flags it needs. The blocklist itself travels in
+#   `faudit-blocklist.toml`, next to this file.
+#
+# [[rules.allow]] — one table per rule a crate declares off, with `rule` and a
+#   mandatory `reason`. The policy report prints it; an escape with no reason is
+#   dropped and fails the read. A name no rule registers silences nothing.
+#
+# [scope] — whether this crate is audited, said out loud on every run.
+#   audited = true               absent means true: a crate is audited unless it says otherwise.
+#   reason = "..."               REQUIRED with `audited = false`. An exclusion with no
+#                                reason fails the read, and so does a reason that exempts nothing.
+# <<< fuhenaudit reference
+
+[rust]
+kind = "no_std"
+
+[planning]
+# The dotted numbers below are wire-contract DATA, not planning leftovers: the IPv4
+# vectors the parsers are tested with and the `canonical_*` values that fix the
+# committed golden bytes (the generator and the layout pinning must agree byte for
+# byte, so their values cannot change). Each entry is masked verbatim before the
+# patterns run, and the run counts what each entry masked.
+ignored = ["192.0.2.1.5", "192.0.2", "10.0.0", "255.255.255", "999.0.2", "01.2.3", "1.5", "2.1", "0.0.0"]
+
+[scan]
+# The bare-metal harness lives in `tests/`, and the rules that speak about it —
+# the forbidden list, which carries the SAFETY window— walk `[scan] roots`, whose
+# default is `src` alone. Declaring `tests` here is what turns those 13 `//
+# SAFETY:` markers and 6 `# Safety` sections from something only a human reading
+# the file can vouch for into something every run checks.
+roots = ["src", "tests"]
+
+[[ignore.files]]
+# `base_mode` forbids conditioning the base mode on a cfg, so the harness
+# declares `#![no_std]` unconditionally; that form forces a hosted build to reach
+# `std` with `extern crate std` for the panic handler and the entry point, which
+# the `no_std` rule reads as linking std outside a `#[cfg(feature = "std")]`
+# gate — a gate a test binary with no features cannot declare. The two rules are
+# in tension for a dual-target test binary, not for the library.
+#
+# Only `no_std` is skipped. `forbidden` — the SAFETY window — still reads the
+# file, which is the whole point of declaring `tests` in `roots` above.
+path = "tests/baremetal.rs"
+reason = "dual-target harness: unconditional no_std plus a hosted extern crate std; the library stays unexempted"
+skip_no_std = true

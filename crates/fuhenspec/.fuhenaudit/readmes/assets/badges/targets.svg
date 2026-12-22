@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="20" role="img" aria-label="targets: 64 · T2">
+  <title>targets: 64 · T2</title>
+  <rect width="114" height="20" rx="3" fill="#555"/>
+  <rect x="55" width="59" height="20" rx="3" fill="#007ec6"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="27" y="14">targets</text>
+    <text x="84" y="14">64 · T2</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+# Fuzz harness licence policy (re-pruned to this fuzz crate graph on 2026-12-22
+# with cargo-deny 0.20.2).
+[licenses]
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "NCSA",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"

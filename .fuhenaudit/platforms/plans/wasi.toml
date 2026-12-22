@@ -1,0 +1,17 @@
+# The WASI plan: wasip1 and wasip2 executed under wasmtime. The runner goes in
+# the plan's env (so a sweep is as assertive as its plan) and the declared
+# runtime/fidelity travel with the jobs, so the register records what ran.
+
+[plan]
+network = true
+program = "cargo"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "CARGO_TARGET_WASM32_WASIP1_RUNNER=wasmtime", "CARGO_TARGET_WASM32_WASIP2_RUNNER=wasmtime"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "wasmtime"
+requires = ["tool:cargo", "tool:wasmtime"]

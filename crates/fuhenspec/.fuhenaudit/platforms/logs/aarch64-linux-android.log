@@ -1,0 +1,132 @@
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+
+  stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+info: checking for self-update (current version: 1.29.4)
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling proc-macro2 v1.0.107
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.20
+   Compiling quote v1.0.47
+   Compiling syn v3.0.5
+   Compiling syn v2.0.119
+   Compiling thiserror-impl v2.0.20
+   Compiling serde_derive v1.0.229
+   Compiling cobs v0.3.0
+   Compiling fuhenspec-derive v0.1.0 (/project/crates/fuhenspec-derive)
+   Compiling postcard v1.1.3
+   Compiling fuhenspec v0.2.0 (/project/crates/fuhenspec)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.60s
+     Running unittests src/lib.rs (/target/aarch64-linux-android/debug/build/fuhenspec/6cb71cb712a50634/out/fuhenspec-6cb71cb712a50634)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+
+running 74 tests
+test command::tests::command_output_round_trips_over_postcard ... ok
+test command::tests::command_round_trips_over_postcard ... ok
+test command::tests::optional_fields_round_trip ... ok
+test command::tests::validate_accepts_current_version ... ok
+test command::tests::validate_rejects_mismatch ... ok
+test network::config::tests::cardinality_caps ... ok
+test network::config::tests::embedded_contract_errors_propagate ... ok
+test network::config::tests::envelope_rejects_unaccepted_version ... ok
+test network::config::tests::envelope_round_trips_over_postcard ... ok
+test network::config::tests::hostname_rules ... ok
+test network::config::tests::interfaces_must_exist_and_be_unique ... ok
+test network::config::tests::round_trips_over_postcard ... ok
+test network::config::tests::valid_config_passes ... ok
+test network::config::tests::versioned_contract_v1 ... ok
+test network::interface::tests::address_rules ... ok
+test network::interface::tests::medium_round_trips_over_postcard ... ok
+test network::interface::tests::mtu_rules ... ok
+test network::interface::tests::name_rules ... ok
+test network::interface::tests::oversized_address_is_rejected ... ok
+test network::interface::tests::round_trips_over_postcard_and_envelope ... ok
+test network::interface::tests::valid_interfaces_pass ... ok
+test network::interface::tests::versioned_contract_v1 ... ok
+test network::qos::tests::policy_rules ... ok
+test network::qos::tests::round_trips_over_postcard_and_envelope ... ok
+test network::qos::tests::valid_policies_pass ... ok
+test network::qos::tests::versioned_contract_v1 ... ok
+test network::route::tests::destination_rules ... ok
+test network::route::tests::iface_rules ... ok
+test network::route::tests::next_hop_rules ... ok
+test network::route::tests::oversized_textual_fields_are_rejected ... ok
+test network::route::tests::round_trips_over_postcard_and_envelope ... ok
+test network::route::tests::routes_cardinality_cap_bounds_the_duplicate_scan ... ok
+test network::route::tests::single_default_and_no_duplicates ... ok
+test network::route::tests::table_name_rules ... ok
+test network::route::tests::valid_table_passes ... ok
+test network::route::tests::versioned_contracts_v1 ... ok
+test network::telemetry::tests::event_payload_round_trips_over_postcard ... ok
+test network::telemetry::tests::oneof_carries_the_event_tag_and_payload ... ok
+test network::telemetry::tests::snapshot_round_trips_over_postcard_and_envelope ... ok
+test network::telemetry::tests::snapshot_validate_rejects_empty_iface ... ok
+test network::telemetry::tests::tag_registry_boundaries ... ok
+test network::telemetry::tests::telemetry_caps_and_charsets ... ok
+test network::telemetry::tests::versioned_contracts_v1 ... ok
+test network::tests::error_is_display_and_error ... ok
+test network::tests::interface_name_rules ... ok
+test network::tests::ipv4_canonical_forms ... ok
+test network::tests::ipv6_canonical_forms ... ok
+test network::tests::ipv6_hextet_count_is_capped ... ok
+test network::tests::prefixes_and_cidr ... ok
+test network::tests::textual_address_length_is_capped ... ok
+test network::transport::tests::alpn_cardinality_cap ... ok
+test network::transport::tests::alpn_rules ... ok
+test network::transport::tests::round_trips_over_postcard_and_envelope ... ok
+test network::transport::tests::tls_mode_is_a_registry ... ok
+test network::transport::tests::valid_profile_passes ... ok
+test network::transport::tests::versioned_contract_v1 ... ok
+test versioned::tests::command_is_versioned_v1 ... ok
+test versioned::tests::derive_sets_version_range_and_api ... ok
+test versioned::tests::envelope_rejects_foreign_api_typed ... ok
+test versioned::tests::envelope_rejects_unaccepted_version ... ok
+test versioned::tests::envelope_round_trips_over_postcard ... ok
+test versioned::tests::from_previous_fills_additive_fields_with_default ... ok
+test versioned::tests::oneof_decode_rejects_len_payload_mismatch ... ok
+test versioned::tests::oneof_tlv_len_and_payload ... ok
+test versioned::tests::oneof_try_new_rejects_oversized_payload ... ok
+test versioned::tests::range_contains_and_validates ... ok
+test versioned::tests::strict_decode_helper_enforces_whole_buffer_and_budget ... ok
+test versioned::tests::strict_decode_helper_matches_the_wire_pattern ... ok
+test versioned::tests::v1_envelope_accepted_by_v2_schema ... ok
+test versioned::tests::v1_payload_round_trips_and_upgrades_to_v2 ... ok
+test versioned::tests::v2_envelope_rejected_by_v1_schema_typed ... ok
+test versioned::tests::v2_envelope_round_trips ... ok
+test versioned::tests::v2_payload_never_decodes_as_v1_garbage ... ok
+test versioned::tests::validate_accepts_declared_range ... ok
+
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/api_alignment.rs (/target/aarch64-linux-android/debug/build/fuhenspec/e30cc90bd916d882/out/api_alignment-e30cc90bd916d882)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+
+running 2 tests
+test inverted_version_range_fails_closed ... ok
+test version_mismatch_is_a_core_error ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/baremetal.rs (/target/aarch64-linux-android/debug/build/fuhenspec/88b266c9cca44685/out/baremetal-88b266c9cca44685)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+     Running tests/derive_raw_ident.rs (/target/aarch64-linux-android/debug/build/fuhenspec/e76e5b906d6e9cf1/out/derive_raw_ident-e76e5b906d6e9cf1)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+
+running 2 tests
+test additive_upgrade_and_range_still_hold ... ok
+test raw_identifiers_derive_and_round_trip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests fuhenspec
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

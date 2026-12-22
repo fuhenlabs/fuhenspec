@@ -1,0 +1,251 @@
+# The KVM battery of this workspace: build and tests inside the owner-managed
+# FreeBSD, macOS and Windows guests, the schema 2 stable-register sweep on
+# FreeBSD/macOS (the family binary cannot execute processes on Windows yet),
+# and the derived documents on the host.
+#
+# It is `enabled = false`: it runs when the line names it with `--chain kvm`, never
+# by default, because it needs the guests to be up (SYSTEM-EMULATED/runs/*.sh
+# start|stop|status|ssh) and reaches them over SSH (network = true). A red test
+# on a guest does not erase the other guests' results: fail_fast is false and
+# Windows failures are reported, never silenced — the platform register keeps
+# the rows the evidence supports.
+
+[plan]
+name = "kvm"
+fail_fast = false
+allow_mutating = true
+network = true
+
+[[step]]
+id = "kvm-freebsd-status"
+command = ["bash", "gateplan/kvm/kvm.sh", "freebsd", "status"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 60
+mutates = false
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh"]
+
+[[step]]
+id = "kvm-freebsd-distribute"
+command = ["bash", "gateplan/kvm/kvm.sh", "freebsd", "distribute"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 900
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:tar", "tool:find", "tool:sha256sum"]
+
+[[step]]
+id = "kvm-freebsd-build"
+command = ["bash", "gateplan/kvm/kvm.sh", "freebsd", "build"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-freebsd-test"
+command = ["bash", "gateplan/kvm/kvm.sh", "freebsd", "test"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-freebsd-sweep"
+command = ["bash", "gateplan/kvm/kvm.sh", "freebsd", "sweep"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-freebsd-fetch"
+command = ["bash", "gateplan/kvm/kvm.sh", "freebsd", "fetch"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh"]
+
+[[step]]
+id = "kvm-windows-status"
+command = ["bash", "gateplan/kvm/kvm.sh", "windows", "status"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 60
+mutates = false
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh"]
+
+[[step]]
+id = "kvm-windows-distribute"
+command = ["bash", "gateplan/kvm/kvm.sh", "windows", "distribute"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 900
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:tar", "tool:find", "tool:sha256sum"]
+
+[[step]]
+id = "kvm-windows-build"
+command = ["bash", "gateplan/kvm/kvm.sh", "windows", "build"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-windows-test"
+command = ["bash", "gateplan/kvm/kvm.sh", "windows", "test"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-macos-status"
+command = ["bash", "gateplan/kvm/kvm.sh", "macos", "status"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 60
+mutates = false
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh"]
+
+[[step]]
+id = "kvm-macos-distribute"
+command = ["bash", "gateplan/kvm/kvm.sh", "macos", "distribute"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 900
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:tar", "tool:find", "tool:sha256sum"]
+
+[[step]]
+id = "kvm-macos-build"
+command = ["bash", "gateplan/kvm/kvm.sh", "macos", "build"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-macos-test"
+command = ["bash", "gateplan/kvm/kvm.sh", "macos", "test"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-macos-sweep"
+command = ["bash", "gateplan/kvm/kvm.sh", "macos", "sweep"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh", "tool:cargo"]
+
+[[step]]
+id = "kvm-macos-fetch"
+command = ["bash", "gateplan/kvm/kvm.sh", "macos", "fetch"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = true
+executes = true
+required = true
+requires = ["tool:bash", "tool:ssh"]
+
+[[step]]
+id = "kvm-platforms-generate"
+command = ["fuhenaudit", "platforms", "generate", "--root", ".", "--lang", "rust", "--full"]
+kind = "build"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = true
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "kvm-platforms-generate-check"
+command = ["fuhenaudit", "platforms", "generate", "--root", ".", "--lang", "rust", "--check"]
+kind = "verify"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]

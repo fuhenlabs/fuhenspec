@@ -1,0 +1,42 @@
+# fuhenspec/deny.toml
+# cargo-deny licence policy for this workspace root (REASONIX.md,
+# [PROTOCOLO DE VERIFICACION COTIDIANA] and §10.3/§10.5). Only permissive
+# licences are admissible (§10.1); copyleft stays out by construction, so any
+# new copyleft dependency fails the check for the owner to review.
+#
+# The list is PRUNED TO THIS GRAPH: an allowance nobody consumes is reported as
+# `warning[license-not-encountered]`, so the file carries what this graph
+# measures and nothing else. Re-derive it with (cargo-deny 0.20.2):
+#
+#   cargo deny --all-features list            # licences declared by the graph
+#   cargo deny --all-features check licenses  # expect rc=0 and zero warnings
+#
+# Measured on 2026-10-23: 50 external crates, 3 licences, rc=0, 0 warnings.
+# This graph is `serde` + the proc-macro, so `BSL-1.0` and `CC0-1.0` — carried
+# until now "for family synchronisation" — are unused here and were pruned.
+#
+# A dependency whose licence is not listed here fails the check on purpose: a
+# licence nobody has measured is not an allowance (§10.4). If §10.3 already
+# admits it, add it here; if it does not, the owner decides first.
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Advisories policy declared explicitly (D5, 2026-12-20): vulnerabilities are
+# always denied; yanked crates, unmaintained crates and unsoundness are
+# reported at the same level across every family.
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"

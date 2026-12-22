@@ -1,0 +1,66 @@
+[package]
+name = "fuhenspec-fuzz"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+fuhenspec = { path = ".." }
+# postcard is only a dev-dependency of fuhenspec (the lib stays codec-
+# agnostic); the fuzz harness needs the codec directly to exercise decoders.
+postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
+
+[[bin]]
+name = "envelope_decode"
+path = "fuzz_targets/envelope_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "payload_decode"
+path = "fuzz_targets/payload_decode.rs"
+test = false
+doc = false
+bench = false
+
+# Network decoders (fuhenspec/src/network/*): envelope + payloads.
+[[bin]]
+name = "network_envelope_decode"
+path = "fuzz_targets/network_envelope_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "network_payload_decode"
+path = "fuzz_targets/network_payload_decode.rs"
+test = false
+doc = false
+bench = false
+
+# Wire types that had no decoder target: the IPC response (`CommandOutput`)
+# and the sum-type TLV (`Oneof`).
+[[bin]]
+name = "command_output_decode"
+path = "fuzz_targets/command_output_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "oneof_decode"
+path = "fuzz_targets/oneof_decode.rs"
+test = false
+doc = false
+bench = false
+
+# cargo-fuzz requires this crate to be its own workspace root (it pins its
+# own toolchain flags; nesting it under a parent workspace
+# breaks `-Z sanitizer`).
+[workspace]

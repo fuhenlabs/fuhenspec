@@ -1,0 +1,17 @@
+# Windows GNU under Wine. This is distinct from native Windows verification:
+# trybuild/proc-macro crates that spawn cargo may still be ineligible here.
+
+[plan]
+network = true
+program = "cargo"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc", "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUNNER=wine", "CARGO_TARGET_I686_PC_WINDOWS_GNU_LINKER=i686-w64-mingw32-gcc", "CARGO_TARGET_I686_PC_WINDOWS_GNU_RUNNER=wine"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+wrapper = ["taskset", "-c", "0-5", "nice", "-n", "10"]
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "wine"
+requires = ["tool:cargo", "tool:wine", "tool:taskset", "tool:nice"]

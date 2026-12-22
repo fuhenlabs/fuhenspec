@@ -1,0 +1,5 @@
+error: duplicate `version` attribute
+ --> tests/compile-fail/duplicate_attribute.rs:7:26
+  |
+7 | #[versioned(version = 1, version = 2)]
+  |                          ^^^^^^^

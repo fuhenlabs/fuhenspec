@@ -1,0 +1,293 @@
+# The daily closure battery of fuhenspec: the read-only steps.
+#
+# The steps are the ones the flat plan declared: ids, argv, cwd, wrapper,
+# requires and budgets are kept verbatim; only the chain they belong to changes.
+
+[plan]
+name = "daily"
+fail_fast = true
+allow_mutating = true
+network = true
+
+[[step]]
+id = "license"
+command = ["fuhenaudit", "license", "--check"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "run"
+command = ["fuhenaudit", "run", "--root", "."]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "generate-check"
+command = ["fuhenaudit", "generate", "--root", ".", "--check"]
+kind = "verify"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sync-check"
+command = ["fuhenaudit", "sync", "--check"]
+kind = "verify"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "verify"
+command = ["fuhenaudit", "verify", "--root", "."]
+kind = "verify"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "config-workspace-check"
+command = ["fuhenaudit", "config", "init", "--check"]
+kind = "custom"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 60
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "fmt"
+command = ["cargo", "fmt", "--all", "--check"]
+kind = "format"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:cargo", "tool:cargo-fmt", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "check"
+command = ["cargo", "check", "--workspace", "--all-targets"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 900
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "clippy"
+command = ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+kind = "lint"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 900
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo", "tool:cargo-clippy", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "test"
+command = ["cargo", "test", "--workspace"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "doc"
+command = ["cargo", "doc", "--no-deps", "--workspace"]
+kind = "docs"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 600
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "RUSTDOCFLAGS=-D warnings", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "licenses"
+command = ["cargo", "deny", "--all-features", "check", "licenses"]
+kind = "licenses"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 180
+mutates = false
+executes = false
+required = true
+requires = ["tool:cargo", "tool:cargo-deny", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "gen-goldens-license-check"
+command = ["fuhenaudit", "license", "--check"]
+kind = "audit"
+scope = "workspace"
+cwd = "golden/gen-goldens"
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "gen-goldens-run"
+command = ["fuhenaudit", "run", "--root", "."]
+kind = "audit"
+scope = "workspace"
+cwd = "golden/gen-goldens"
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "gen-goldens-check"
+command = ["cargo", "check"]
+kind = "build"
+scope = "workspace"
+cwd = "golden/gen-goldens"
+expect = 0
+budget_s = 300
+mutates = true
+executes = true
+required = true
+requires = ["tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "config-crate-check"
+command = ["fuhenaudit", "config", "init", "--check"]
+kind = "custom"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 60
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "platforms-check"
+command = ["fuhenaudit", "platforms", "generate", "--root", ".", "--lang", "rust", "--check"]
+kind = "verify"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "readme-check"
+command = ["fuhenaudit", "readme", "--check"]
+kind = "verify"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "badge-check"
+command = ["fuhenaudit", "badge", "--check"]
+kind = "verify"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "declare-check"
+command = ["fuhenaudit", "platforms", "declare", "--root", ".", "--recursive", "--check"]
+kind = "verify"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 300
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+
+[[step]]
+id = "platforms-retired-check"
+command = ["fuhenaudit", "platforms", "generate", "--retired", "--check"]
+kind = "verify"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = false
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]

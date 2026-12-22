@@ -1,0 +1,82 @@
+[package]
+name = "fuhenspec-compat"
+version = "0.1.1"
+description = "Wire-compatibility enforcement for serialized contracts: CI fails whenever a golden-pinned struct changes field order or type, or gains or loses a field. The library is a `no_std` facade that re-exports the wire-facing types under one stable import path."
+keywords = ["no_std", "serde", "compatibility", "wire-format", "golden"]
+categories = ["development-tools::testing", "no-std", "encoding"]
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenspec"
+documentation = "https://docs.rs/fuhenspec-compat"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+# SEMVER OF THE WIRE: pins the serialized wire contract of fuhenspec in CI:
+# golden-file decode, byte-exact layout pinning and decoder fuzzing live in
+# tests/wire.rs (tests FAIL when a struct changes field order/type or
+# adds/removes a field). The lib itself is a no_std facade re-exporting the
+# wire-facing types.
+[dependencies]
+fuhenspec = { path = "../fuhenspec", version = "0.2.1" }
+
+[dev-dependencies]
+postcard = { version = "1.2.0", default-features = false, features = ["alloc"] }
+serde = { version = "1.0.230", default-features = false, features = ["derive", "alloc"] }
+
+# The bare-metal harness installs the family's own global allocator: it is
+# the allocator this workspace audits on every target, so the harness
+# measures the same allocator the crates ship with.
+#
+# The dependency is scoped to `target_os = "none"` because that is the only
+# consumer it has: the library never installs a global allocator, and a hosted
+# build has no use for it. The scope is also what lets `cross` build this crate
+# —its container mounts this tree, and a path dependency that leaves the tree
+# cannot resolve there.
+[target.'cfg(target_os = "none")'.dev-dependencies]
+fuhenalloc-global = { path = "../../../fuhenalloc/crates/fuhenalloc-global" }
+
+# The host-only test dependencies: proptest needs `std`, and the bare-metal
+# harness cannot build it (a `no_std` target has no `std` crate). Cargo's
+# own target table is the mechanism: on a bare-metal target the entry is not
+# there, so the harness links only what `no_std` accepts.
+[target.'cfg(not(target_os = "none"))'.dev-dependencies]
+# proptest: bounded decode fuzzing in CI (fixed-case budget, see tests/wire.rs).
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+
+# The harness on a target without pointer-width compare-and-swap
+# (thumbv6m) needs the critical-section implementation.
+[target.'cfg(not(target_has_atomic = "ptr"))'.dev-dependencies]
+critical-section = { version = "1.2.0", default-features = false, features = ["restore-state-bool"] }
+
+# The bare-metal harness is a program, not a libtest binary: a bare-metal
+# target has no test runner, so the harness *is* the program and it reports
+# its own result line. `harness = false` is what makes that possible.
+[[test]]
+name = "baremetal"
+path = "tests/baremetal.rs"
+harness = false
+
+[features]
+default = []
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+# The default build is the only combination, so nothing else is documented.
+features = []

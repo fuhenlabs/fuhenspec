@@ -1,0 +1,26 @@
+# fuhenaudit — the configuration this level declares.
+#
+# Only what this level DECIDES belongs in this file. A key that is absent takes the
+# default, and those defaults live in the binary: a default that changes arrives with
+# the binary, so nothing here is rewritten in place and no declaration can be lost.
+#
+# Level: crate (`<crate>/.fuhenaudit/config.toml`).
+#
+# >>> fuhenaudit reference — the binary writes this region; declare your keys below it
+# [paths] — the input directories this level declares.
+#   dir_custom_platform_specs = "<dir>"   the directory the target specifications
+#                              live in; relative values resolve against this level's
+#                              root. Declare it at one level — crate, workspace or
+#                              user — and nothing invents a default: a tree that
+#                              declares none has no specifications.
+#   dir_readme_templates = "<dir>"        the directory the README templates are
+#                              read from; default `.fuhenaudit/templates`.
+#   dir_readme_texts = "<dir>"            the directory the per-language README
+#                              texts are read from; default `.fuhenaudit/readmes`.
+#   dir_readme_assets = "<dir>"           the directory the README images live in;
+#                              default `.fuhenaudit/readmes/assets`. A badge is linked
+#                              only when it stays under the crate: a directory outside
+#                              it writes images that no README can reach.
+#
+# <<< fuhenaudit reference
+

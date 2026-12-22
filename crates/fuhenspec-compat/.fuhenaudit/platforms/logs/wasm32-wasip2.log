@@ -1,0 +1,50 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (/home/coder/projects/fuhenlabs-workspace/fuhenlabs-microkit/fuhenspec/target/wasm32-wasip2/debug/build/fuhenspec-compat/0ab9a2bed2081e8c/out/fuhenspec_compat-0ab9a2bed2081e8c.wasm)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/canonical.rs (/home/coder/projects/fuhenlabs-workspace/fuhenlabs-microkit/fuhenspec/target/wasm32-wasip2/debug/build/fuhenspec-compat/d54df74d567ee8f5/out/canonical-d54df74d567ee8f5.wasm)
+
+running 3 tests
+test decode_encode_is_the_identity_on_values ... ok
+test postcard_accepts_non_minimal_varints ... ok
+test strict_decode_is_not_a_canonicality_check ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/wire.rs (/home/coder/projects/fuhenlabs-workspace/fuhenlabs-microkit/fuhenspec/target/wasm32-wasip2/debug/build/fuhenspec-compat/5eaee73b6a9ca751/out/wire-5eaee73b6a9ca751.wasm)
+
+running 19 tests
+test command_output_wire_layout_is_pinned ... ok
+test command_wire_layout_is_pinned ... ok
+test envelope_decode_never_panics ... ok
+test golden_command_output_v1_decodes_and_matches_the_fixture ... ok
+test golden_command_v1_envelope_decodes_with_schema_v1 ... ok
+test golden_network_config_v1_envelope_decodes_with_schema_v1 ... ok
+test golden_network_payloads_decode_with_schema_v1 ... ok
+test golden_oneof_v1_decodes_and_matches_the_fixture ... ok
+test interface_round_trips_over_wire ... ok
+test network_wire_decode_is_strict_no_trailing_bytes ... ok
+test network_wire_decode_rejects_tampered_bytes_typed ... ok
+test network_wire_layout_is_pinned ... ok
+test oneof_wire_layout_is_pinned ... ok
+test payload_decode_never_panics ... ok
+test qos_round_trips_over_wire ... ok
+test route_table_round_trips_over_wire ... ok
+test schema_v1_wire_upgrades_to_v2 ... ok
+test snapshot_round_trips_over_wire ... ok
+test transport_round_trips_over_wire ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.72s
+
+   Doc-tests fuhenspec_compat
+WARNING: No rustdoc doctest environment variable provided so doctests will be run in the same process
+
+running 1 test
+test crates/fuhenspec-compat/src/lib.rs - (line 14) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.28s; merged doctests compilation took 0.17s

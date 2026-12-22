@@ -1,0 +1,982 @@
+[catalogue]
+language = "rust"
+digest = "fnv1a64-7e57a1526af2abfa"
+date = "2026-12-10"
+tiers_schema = 2
+
+[[target]]
+name = "aarch64-apple-darwin"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-darwin"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-apple-ios"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-ios"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-apple-ios-sim"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-ios-sim"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target aarch64-linux-android"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-pc-windows-msvc"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-pc-windows-msvc"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "aarch64-sel4-microkit-minimal"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "aarch64-unknown-freebsd"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-unknown-freebsd"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-hermit"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "aarch64-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target aarch64-unknown-linux-gnu"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target aarch64-unknown-linux-musl"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-none"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target aarch64-unknown-none"
+date = "2026-12-10"
+runtime = "qemu-system-aarch64"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-none-softfloat"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target aarch64-unknown-none-softfloat"
+date = "2026-12-10"
+runtime = "qemu-system-aarch64"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7-linux-androideabi"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target armv7-linux-androideabi"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7-unknown-linux-gnueabihf"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target armv7-unknown-linux-gnueabihf"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7a-none-eabi"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target armv7a-none-eabi"
+date = "2026-12-10"
+runtime = "qemu-system-arm -M virt -cpu cortex-a7"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7a-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "armv7r-none-eabi"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target armv7r-none-eabi"
+date = "2026-12-10"
+runtime = "qemu-system-arm -M mps3-an536 -cpu cortex-r52"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target i686-linux-android"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-pc-windows-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cargo test -p fuhenspec --target i686-pc-windows-gnu"
+date = "2026-12-06"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-pc-windows-msvc"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cargo-xwin test -p fuhenspec --target i686-pc-windows-msvc"
+date = "2026-12-07"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo-xwin"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target i686-unknown-linux-gnu"
+date = "2026-12-06"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-unknown-linux-musl"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "loongarch64-unknown-linux-gnu"
+state = "verified"
+tier = "T2"
+command = "cargo check --target loongarch64-unknown-linux-gnu"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "loongarch64-unknown-linux-musl"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "loongarch64-unknown-none"
+state = "verified"
+tier = "T2"
+command = "cargo check --test baremetal --target loongarch64-unknown-none"
+date = "2026-12-20"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "loongarch64-unknown-none-softfloat"
+state = "verified"
+tier = "T2"
+command = "cargo check --test baremetal --target loongarch64-unknown-none-softfloat"
+date = "2026-12-20"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "powerpc64le-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target powerpc64le-unknown-linux-gnu"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "powerpc64le-unknown-linux-musl"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "riscv32im-unknown-none-elf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target riscv32im-unknown-none-elf"
+date = "2026-12-10"
+runtime = "qemu-system-riscv32"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv32imac-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "riscv32imac-unknown-none-elf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target riscv32imac-unknown-none-elf"
+date = "2026-12-10"
+runtime = "qemu-system-riscv32"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv32imafc-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "riscv32imafc-unknown-none-elf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target riscv32imafc-unknown-none-elf"
+date = "2026-12-10"
+runtime = "qemu-system-riscv32"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv32imc-unknown-none-elf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target riscv32imc-unknown-none-elf"
+date = "2026-12-10"
+runtime = "qemu-system-riscv32"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "riscv64gc-unknown-hermit"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "riscv64gc-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target riscv64gc-unknown-linux-gnu"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cargo test -p fuhenspec --target riscv64gc-unknown-linux-musl"
+date = "2026-12-06"
+runtime = "qemu-riscv64"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-none-elf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target riscv64gc-unknown-none-elf"
+date = "2026-12-10"
+runtime = "qemu-system-riscv64"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64imac-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "riscv64imac-unknown-none-elf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target riscv64imac-unknown-none-elf"
+date = "2026-12-10"
+runtime = "qemu-system-riscv64"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "s390x-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target s390x-unknown-linux-gnu"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "thumbv6m-none-eabi"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target thumbv6m-none-eabi"
+date = "2026-12-10"
+runtime = "qemu-system-arm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "thumbv7em-none-eabihf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target thumbv7em-none-eabihf"
+date = "2026-12-10"
+runtime = "qemu-system-arm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "thumbv7m-none-eabi"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target thumbv7m-none-eabi"
+date = "2026-12-10"
+runtime = "qemu-system-arm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "thumbv8m.base-none-eabi"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target thumbv8m.base-none-eabi"
+date = "2026-12-10"
+runtime = "qemu-system-arm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "thumbv8m.main-none-eabihf"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --test baremetal --target thumbv8m.main-none-eabihf"
+date = "2026-12-10"
+runtime = "qemu-system-arm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 19 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "19/78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-unknown-unknown"
+state = "verified"
+tier = "T2"
+command = "cargo check --target wasm32-unknown-unknown"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-wasip1"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target wasm32-wasip1"
+date = "2026-12-06"
+runtime = "wasmtime"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-wasip2"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target wasm32-wasip2"
+date = "2026-12-05"
+runtime = "wasmtime"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32v1-none"
+state = "verified"
+tier = "T2"
+command = "cargo check --target wasm32v1-none"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-apple-darwin"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target x86_64-apple-darwin"
+date = "2026-12-06"
+runtime = "macos-vm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-apple-ios"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-apple-ios"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenspec --target x86_64-linux-android"
+date = "2026-12-20"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-pc-windows-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cargo test -p fuhenspec --target x86_64-pc-windows-gnu"
+date = "2026-12-06"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-pc-windows-msvc"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cargo-xwin test -p fuhenspec --target x86_64-pc-windows-msvc"
+date = "2026-12-07"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo-xwin"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-sel4"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "x86_64-unknown-freebsd"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target x86_64-unknown-freebsd"
+date = "2026-12-06"
+runtime = "freebsd-vm"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78"
+fidelity = "system-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-haiku"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "x86_64-unknown-hermit"
+state = "not-attempted"
+harness = "cargo-test"
+source = "repo"
+provenance = "declared"
+
+[[target]]
+name = "x86_64-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target x86_64-unknown-linux-gnu"
+date = "2026-12-05"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenspec --target x86_64-unknown-linux-musl"
+date = "2026-12-06"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0 · 78 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "78/78"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-none"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-none"
+date = "2026-12-05"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenspec 0.2.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[requirement]]
+name = "qemu-system-aarch64"
+why = "the emulator that boots the AArch64 virt image"
+target = "aarch64-unknown-none"
+
+[[requirement]]
+name = "qemu-system-aarch64"
+why = "the emulator that boots the AArch64 virt image"
+target = "aarch64-unknown-none-softfloat"
+
+[[requirement]]
+name = "qemu-system-loongarch64"
+why = "the emulator that boots the loongarch64 virt image"
+target = "loongarch64-unknown-none"
+
+[[requirement]]
+name = "qemu-system-loongarch64"
+why = "the emulator that boots the loongarch64 virt image"
+target = "loongarch64-unknown-none-softfloat"
+
+[[requirement]]
+name = "qemu-system-riscv32"
+why = "the emulator that boots the 32-bit riscv virt image"
+target = "riscv32im-unknown-none-elf"
+
+[[requirement]]
+name = "qemu-system-riscv32"
+why = "the emulator that boots the 32-bit riscv virt image"
+target = "riscv32imac-unknown-none-elf"
+
+[[requirement]]
+name = "qemu-system-riscv32"
+why = "the emulator that boots the 32-bit riscv virt image"
+target = "riscv32imafc-unknown-none-elf"
+
+[[requirement]]
+name = "qemu-system-riscv32"
+why = "the emulator that boots the 32-bit riscv virt image"
+target = "riscv32imc-unknown-none-elf"
+
+[[requirement]]
+name = "qemu-system-riscv64"
+why = "the emulator that boots the 64-bit riscv virt image"
+target = "riscv64gc-unknown-none-elf"
+
+[[requirement]]
+name = "qemu-system-riscv64"
+why = "the emulator that boots the 64-bit riscv virt image"
+target = "riscv64imac-unknown-none-elf"
+
+[[requirement]]
+name = "qemu-system-arm"
+why = "the emulator that boots the Cortex-M image on its board"
+target = "thumbv6m-none-eabi"
+
+[[requirement]]
+name = "qemu-system-arm"
+why = "the emulator that boots the Cortex-M image on its board"
+target = "thumbv7em-none-eabihf"
+
+[[requirement]]
+name = "qemu-system-arm"
+why = "the emulator that boots the Cortex-M image on its board"
+target = "thumbv7m-none-eabi"
+
+[[requirement]]
+name = "qemu-system-arm"
+why = "the emulator that boots the Cortex-M image on its board"
+target = "thumbv8m.base-none-eabi"
+
+[[requirement]]
+name = "qemu-system-arm"
+why = "the emulator that boots the Cortex-M image on its board"
+target = "thumbv8m.main-none-eabihf"

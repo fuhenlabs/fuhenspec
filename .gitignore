@@ -1,0 +1,8 @@
+# Build artifacts
+target/
+
+# Session/temporary artifacts
+.temporary/
+
+# Private planning
+docs/

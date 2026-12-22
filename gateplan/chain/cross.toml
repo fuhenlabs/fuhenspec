@@ -1,0 +1,80 @@
+# The cross battery of this workspace: six Linux targets and four Android targets.
+#
+# Run with: fuhenaudit gate --chain cross
+# Review first: fuhenaudit gate --chain cross --print-plan
+#
+# Prerequisites are capabilities, not OS-specific install commands. The user installs
+# what is missing with their own environment and repeats this same chain. Network is
+# only needed when an image, toolchain or package is not already present. The Android
+# steps carry their own libunwind RUSTFLAGS; no external setup command is required.
+
+[plan]
+name = "cross"
+fail_fast = false
+allow_mutating = true
+network = true
+
+[[step]]
+id = "cross-linux"
+command = ["fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--recursive", "--plan", "cross", "--tests", "--record", "--targets", "aarch64-unknown-linux-gnu,aarch64-unknown-linux-musl,armv7-unknown-linux-gnueabihf,riscv64gc-unknown-linux-gnu,s390x-unknown-linux-gnu,powerpc64le-unknown-linux-gnu", "--log-dir", ".temporary/sweep-cross-remaining"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cross", "tool:podman", "tool:rustup", "tool:cargo"]
+
+[[step]]
+id = "cross-android-aarch64"
+command = ["env", "RUSTFLAGS=-C link-arg=-L/android-ndk/lib64/clang/14.0.6/lib/linux/aarch64", "fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--recursive", "--plan", "cross", "--tests", "--record", "--targets", "aarch64-linux-android", "--log-dir", ".temporary/sweep-cross-remaining"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cross", "tool:podman", "tool:rustup", "tool:cargo"]
+
+[[step]]
+id = "cross-android-x86_64"
+command = ["env", "RUSTFLAGS=-C link-arg=-L/android-ndk/lib64/clang/14.0.6/lib/linux/x86_64", "fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--recursive", "--plan", "cross", "--tests", "--record", "--targets", "x86_64-linux-android", "--log-dir", ".temporary/sweep-cross-remaining"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cross", "tool:podman", "tool:rustup", "tool:cargo"]
+
+[[step]]
+id = "cross-android-armv7"
+command = ["env", "RUSTFLAGS=-C link-arg=-L/android-ndk/lib64/clang/14.0.6/lib/linux/arm", "fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--recursive", "--plan", "cross", "--tests", "--record", "--targets", "armv7-linux-androideabi", "--log-dir", ".temporary/sweep-cross-remaining"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cross", "tool:podman", "tool:rustup", "tool:cargo"]
+
+[[step]]
+id = "cross-android-i686"
+command = ["env", "RUSTFLAGS=-C link-arg=-L/android-ndk/lib64/clang/14.0.6/lib/linux/i386", "fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--recursive", "--plan", "cross", "--tests", "--record", "--targets", "i686-linux-android", "--log-dir", ".temporary/sweep-cross-remaining"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cross", "tool:podman", "tool:rustup", "tool:cargo"]

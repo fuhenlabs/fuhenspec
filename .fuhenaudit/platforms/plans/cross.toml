@@ -1,0 +1,29 @@
+# Linux cross and Android: cross runs the target's tests inside its container,
+# with qemu supplied by the image. The plan carries the fidelity of that run.
+
+[plan]
+network = true
+program = "cross"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  # `cross` mounts this workspace at `/project` inside the container, so a
+  # path dependency that leaves the tree resolves at the container ROOT, not
+  # at its host path: `../../../fuhenalloc/...` from `/project/crates/<crate>`
+  # is `/fuhenalloc/...`. The bare-metal harness pulls `fuhenalloc-global`,
+  # and `fuhenalloc` pulls its own neighbours, so the sibling trees are bound
+  # at those root paths. Measured 2026-12-09: without these mounts the build
+  # fails with `failed to read /fuhenalloc/crates/fuhenalloc-global/Cargo.toml`.
+  "CROSS_CONTAINER_OPTS=--mount type=bind,source=../../../fuhenalloc,destination=/fuhenalloc --mount type=bind,source=../../../fuhenmemreg,destination=/fuhenmemreg --mount type=bind,source=../../../fuhenfatal,destination=/fuhenfatal"
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+wrapper = ["taskset", "-c", "0-5", "nice", "-n", "10"]
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cross"
+fidelity = "user-emulation"
+runtime = "qemu-user (cross image)"
+requires = ["tool:cross", "tool:taskset", "tool:nice"]

@@ -1,0 +1,8 @@
+error: `#[versioned(accepts = N)]` cannot exceed `version` — it would produce an inverted (empty) version range
+  --> tests/compile-fail/accepts_above_version.rs:7:1
+   |
+ 7 | / #[versioned(version = 2, accepts = 3)]
+ 8 | | pub struct Bad {
+ 9 | |     a: u32,
+10 | | }
+   | |_^

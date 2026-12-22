@@ -1,0 +1,80 @@
+# The bare-metal targets of this workspace: each board has its own memory map
+# and its own emulator, so the linker script and the runner travel with the
+# target. Cargo's own `[target.<triple>]` tables are the mechanism that names
+# a triple with a dot in it (`thumbv8m.main-none-eabihf`), which an
+# environment variable cannot express.
+#
+# The runner is the emulator: it receives the test binary as its last
+# argument and executes it on the emulated machine.
+
+[target.thumbv6m-none-eabi]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/microbit.ld"]
+runner = "qemu-system-arm -M microbit -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.thumbv7m-none-eabi]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/mps2_an385.ld"]
+runner = "qemu-system-arm -M mps2-an385 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.thumbv7em-none-eabihf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/mps2_an500.ld"]
+runner = "qemu-system-arm -M mps2-an500 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.thumbv8m.main-none-eabihf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/mps2_an505_m33.ld"]
+runner = "qemu-system-arm -M mps2-an505 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.thumbv8m.base-none-eabi]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/mps2_an521.ld"]
+runner = "qemu-system-arm -M mps2-an521 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.aarch64-unknown-none]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/aarch64_virt.ld", "-C", "target-feature=-neon,-sve"]
+runner = "qemu-system-aarch64 -M virt -cpu cortex-a53 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.aarch64-unknown-none-softfloat]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/aarch64_virt.ld", "-C", "target-feature=-neon,-sve"]
+runner = "qemu-system-aarch64 -M virt -cpu cortex-a53 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.riscv64gc-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/riscv_virt.ld"]
+runner = "qemu-system-riscv64 -M virt -bios none -nographic -kernel"
+
+[target.riscv64imac-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/riscv_virt.ld"]
+runner = "qemu-system-riscv64 -M virt -bios none -nographic -kernel"
+
+[target.riscv32imac-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/riscv_virt.ld"]
+runner = "qemu-system-riscv32 -M virt -bios none -nographic -kernel"
+
+[target.riscv32imafc-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/riscv_virt.ld"]
+runner = "qemu-system-riscv32 -M virt -bios none -nographic -kernel"
+
+[target.loongarch64-unknown-none]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/loongarch_virt.ld"]
+runner = "qemu-system-loongarch64 -M virt -nographic -kernel"
+
+[target.loongarch64-unknown-none-softfloat]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/loongarch_virt.ld"]
+runner = "qemu-system-loongarch64 -M virt -nographic -kernel"
+
+[target.riscv32im-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/riscv_virt.ld"]
+runner = "qemu-system-riscv32 -M virt -bios none -nographic -kernel"
+
+[target.riscv32imc-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/riscv_virt.ld"]
+runner = "qemu-system-riscv32 -M virt -bios none -nographic -kernel"
+
+[target.armv7a-none-eabi]
+# The A/R profiles run A32 code, and the semihosting call that QEMU
+# intercepts in that mode is `svc 0x123456`, not the `bkpt 0xab` of Thumb.
+# There is no `cfg` in the target that names the instruction mode, so the
+# harness is told with one flag scoped to exactly these two targets.
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/armv7a_virt.ld", "--cfg", "arm_semihosting_a32"]
+runner = "qemu-system-arm -M virt -cpu cortex-a7 -nographic -semihosting-config enable=on,target=native -kernel"
+
+[target.armv7r-none-eabi]
+rustflags = ["-C", "link-arg=-T../../gateplan/baremetal/link/armv7r_an536.ld", "--cfg", "arm_semihosting_a32"]
+runner = "qemu-system-arm -M mps3-an536 -cpu cortex-r52 -nographic -semihosting-config enable=on,target=native -kernel"

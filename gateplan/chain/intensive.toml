@@ -1,0 +1,186 @@
+# The intensive battery of fuhenspec: the platform sweeps alone.
+#
+# The sweeps derive their jobs from the suite (`.fuhenaudit/platforms/`,
+# `config.toml` + `plans/`). The native check sweep excludes
+# x86_64-unknown-freebsd and the cross/Android targets: FreeBSD is measured by
+# `kvm`, and cross/Android only by the `cross` chain, so a host-side check cannot
+# demote their evidence. The `--tests` sweeps run last, so host and wasip2 T1+
+# rows survive too.
+
+[plan]
+name = "intensive"
+fail_fast = false
+allow_mutating = true
+network = true
+
+[[step]]
+id = "sweep-installed"
+command = ["fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--record", "--targets", "x86_64-unknown-linux-gnu,x86_64-unknown-linux-musl,wasm32-unknown-unknown,wasm32-wasip1,wasm32v1-none,thumbv7em-none-eabihf,thumbv6m-none-eabi,thumbv7m-none-eabi,thumbv8m.base-none-eabi,thumbv8m.main-none-eabihf,riscv64gc-unknown-none-elf,riscv64imac-unknown-none-elf,riscv32im-unknown-none-elf,riscv32imac-unknown-none-elf,riscv32imafc-unknown-none-elf,riscv32imc-unknown-none-elf,aarch64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim,aarch64-pc-windows-msvc,aarch64-unknown-freebsd,aarch64-unknown-none,aarch64-unknown-none-softfloat,armv7a-none-eabi,armv7r-none-eabi,i686-pc-windows-gnu,i686-pc-windows-msvc,i686-unknown-linux-gnu,loongarch64-unknown-linux-gnu,loongarch64-unknown-none,loongarch64-unknown-none-softfloat,riscv64gc-unknown-linux-musl,x86_64-apple-darwin,x86_64-apple-ios,x86_64-pc-windows-gnu,x86_64-pc-windows-msvc,x86_64-unknown-none"]
+kind = "build"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 7800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo"]
+
+[[step]]
+id = "sweep-spec"
+command = ["fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--record", "--chain", "nightly", "--targets", "aarch64-sel4,aarch64-sel4-microkit-minimal,armv7a-sel4,riscv32imac-sel4,riscv32imafc-sel4,riscv64gc-sel4,riscv64imac-sel4,x86_64-sel4,aarch64-unknown-hermit,riscv64gc-unknown-hermit,x86_64-unknown-hermit,x86_64-unknown-haiku"]
+kind = "build"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 3600
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:rustup"]
+
+[[step]]
+id = "sweep-tests"
+command = ["fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--tests", "--record", "--targets", "x86_64-unknown-linux-gnu"]
+kind = "build"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo"]
+
+[[step]]
+id = "sweep-tests-native-extra"
+command = ["fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--plan", "cargo", "--tests", "--record", "--targets", "i686-unknown-linux-gnu,x86_64-unknown-linux-musl"]
+kind = "build"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo"]
+
+[[step]]
+id = "sweep-tests-riscv-musl"
+command = ["fuhenaudit", "platforms", "sweep", "--root", ".", "--lang", "rust", "--plan", "qemu", "--tests", "--record", "--targets", "riscv64gc-unknown-linux-musl"]
+kind = "build"
+scope = "crate"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:qemu-riscv64"]
+
+[[step]]
+id = "sweep-tests-wine-fuhenspec"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec", "--lang", "rust", "--plan", "wine", "--tests", "--record", "--targets", "x86_64-pc-windows-gnu,i686-pc-windows-gnu"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:wine"]
+
+[[step]]
+id = "sweep-tests-wine-compat"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec-compat", "--lang", "rust", "--plan", "wine", "--tests", "--record", "--targets", "x86_64-pc-windows-gnu,i686-pc-windows-gnu"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:wine"]
+
+[[step]]
+id = "sweep-tests-xwin-fuhenspec"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec", "--lang", "rust", "--plan", "cargo-xwin", "--tests", "--record", "--targets", "x86_64-pc-windows-msvc,i686-pc-windows-msvc"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:cargo-xwin", "tool:wine"]
+
+[[step]]
+id = "sweep-tests-xwin-compat"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec-compat", "--lang", "rust", "--plan", "cargo-xwin", "--tests", "--record", "--targets", "x86_64-pc-windows-msvc,i686-pc-windows-msvc"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:cargo-xwin", "tool:wine"]
+
+# The wasip2 battery spawns nothing: proc-macro crates cannot be tested there, so it is
+# measured for the two library crates only. Its tests run on the host, never here.
+
+[[step]]
+id = "sweep-tests-wasip2-fuhenspec"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec", "--lang", "rust", "--tests", "--record", "--targets", "wasm32-wasip2"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:wasmtime"]
+
+[[step]]
+id = "sweep-tests-wasip2-compat"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec-compat", "--lang", "rust", "--tests", "--record", "--targets", "wasm32-wasip2"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:wasmtime"]
+
+[[step]]
+id = "sweep-tests-wasip1-fuhenspec"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec", "--lang", "rust", "--tests", "--record", "--targets", "wasm32-wasip1"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:wasmtime"]
+
+[[step]]
+id = "sweep-tests-wasip1-compat"
+command = ["fuhenaudit", "platforms", "sweep", "--root", "crates/fuhenspec-compat", "--lang", "rust", "--tests", "--record", "--targets", "wasm32-wasip1"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:wasmtime"]

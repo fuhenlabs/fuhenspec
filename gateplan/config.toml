@@ -1,0 +1,42 @@
+# The closure suite of fuhenspec, as data.
+#
+# `fuhenaudit gate` resolves `gateplan/` by levels (crate → workspace → user) and,
+# without `--plan`, runs the chains this file enables. An `enabled` that is not
+# written is `false`: only `daily` enters the default run, and `release` and
+# `intensive` run when the line names them with `--chain`.
+#
+# `daily` is the read-only selection of the old flat plan; `release` is that plan
+# step for step, sweeps included; `intensive` isolates the sweeps so the tree can
+# be re-measured without running the whole battery; `kvm` runs the battery inside
+# the guests managed by SYSTEM-EMULATED/runs/*.sh (it needs them up; it is never
+# part of the default run); `cross` runs Linux/Android with requirements and flags
+# contained in its steps.
+
+[suite]
+name = "fuhenspec"
+fail_fast = true
+
+[[chain]]
+name = "daily"
+file = "chain/daily.toml"
+enabled = true
+
+[[chain]]
+name = "release"
+file = "chain/release.toml"
+enabled = false
+
+[[chain]]
+name = "intensive"
+file = "chain/intensive.toml"
+enabled = false
+
+[[chain]]
+name = "kvm"
+file = "chain/kvm.toml"
+enabled = false
+
+[[chain]]
+name = "cross"
+file = "chain/cross.toml"
+enabled = false

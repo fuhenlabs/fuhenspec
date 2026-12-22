@@ -1,0 +1,83 @@
+[[payload]]
+name = "docs"
+source = "/home/coder/.fuhenaudit/custom/docs"
+dest = "docs"
+languages = [
+]
+exclude = [
+    "TEMPLATES",
+    "TARGET-SPECS",
+]
+files = [
+    "AGENT/TOOLING.md",
+    "AGENT/WORK-RULES/01-planning.md",
+    "AGENT/WORK-RULES/02-lifecycle.md",
+    "AGENT/WORK-RULES/03-organization.md",
+    "AGENT/WORK-RULES/04-ids.md",
+    "AGENT/WORK-RULES/05-config.md",
+    "AGENT/WORK-RULES/06-flow.md",
+    "AGENT/WORK-RULES/INDEX.md",
+    "DEPENDENCIES-CATALOG/READY-TO-USE.md",
+    "PHILOSOPHY/01-UNIVERSALITY.md",
+    "PHILOSOPHY/02-MULTIPLATFORM.md",
+    "PHILOSOPHY/03-RESILIENCE.md",
+    "PHILOSOPHY/04-RUST.md",
+    "PHILOSOPHY/05-DEPENDENCIES.md",
+    "PHILOSOPHY/06-CRATE-ARCHITECTURE.md",
+    "PHILOSOPHY/07-PUBLIC-API.md",
+    "PHILOSOPHY/08-ENVIRONMENT.md",
+    "PHILOSOPHY/09-WORKSPACE-RULES.md",
+    "PHILOSOPHY/10-LICENSES.md",
+    "PHILOSOPHY/11-GIT.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/01-register-and-tiers.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/02-targets-and-plans.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/03-limitations-and-ceilings.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/04-virtualization.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/05-verification-steps.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/06-config-and-close.md",
+    "PROTOCOLS/ARCHITECTURE-VERIFICATION/INDEX.md",
+    "PROTOCOLS/BENCHMARKS.md",
+    "PROTOCOLS/DAILY-VERIFICATION.md",
+    "PROTOCOLS/INTENSIVE-VERIFICATION.md",
+    "RECIPE-MANIFEST.md",
+]
+
+[[payload]]
+name = "specs"
+source = "/home/coder/.fuhenaudit/custom/specs"
+dest = ".fuhenaudit/specs"
+languages = [
+    "rust",
+]
+exclude = [
+]
+files = [
+    "LICENSES/LICENSE-seL4-microkit.txt",
+    "LICENSES/LICENSE-seL4-rust-sel4.txt",
+    "PROVENANCE.md",
+    "README.md",
+    "aarch64-sel4-microkit-minimal.json",
+    "aarch64-sel4.json",
+    "armv7a-sel4.json",
+    "riscv32imac-sel4.json",
+    "riscv32imafc-sel4.json",
+    "riscv64gc-sel4-microkit-minimal.json",
+    "riscv64gc-sel4.json",
+    "riscv64imac-sel4.json",
+    "x86_64-sel4-microkit-minimal.json",
+    "x86_64-sel4.json",
+]
+
+[[payload]]
+name = "templates"
+source = "/home/coder/.fuhenaudit/custom/templates"
+dest = ".fuhenaudit/templates"
+languages = [
+]
+exclude = [
+]
+files = [
+    "README.md",
+    "WORKSPACE-README.md",
+]

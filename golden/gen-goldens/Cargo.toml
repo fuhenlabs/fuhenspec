@@ -1,0 +1,26 @@
+# Reproducible golden generator (fuhenspec wire fixtures).
+#
+# Auxiliary build-time tool, NOT a member of the fuhenspec workspace: its own
+# `[workspace]` table keeps `cargo test --workspace` from building it, and
+# `publish = false` keeps it out of any registry.
+[package]
+name = "gen-goldens"
+version = "0.0.0"
+edition = "2024"
+# The floor of the edition above; the tool builds with the tree's toolchain.
+rust-version = "1.85"
+description = "Reproducible generator for the fuhenspec wire fixtures and their directed fuzz corpus seeds (internal tool; not published)."
+license = "Apache-2.0"
+publish = false
+
+# No `[features]` table, and none is missing: the tool is one binary with one
+# job, so it has no capability to switch on and no environment marker to
+# declare — an empty feature would activate nothing, and an empty feature is
+# not created. `src/features_catalog/` records that classification by hand.
+
+[dependencies]
+fuhenspec = { path = "../../crates/fuhenspec" }
+postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
+serde = { version = "1.0.229", default-features = false, features = ["alloc"] }
+
+[workspace]

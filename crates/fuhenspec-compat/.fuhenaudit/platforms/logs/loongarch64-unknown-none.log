@@ -1,0 +1,20 @@
+    Checking fuhenspec-compat v0.1.0 (/home/coder/projects/fuhenlabs-workspace/fuhenlabs-microkit/fuhenspec/crates/fuhenspec-compat)
+warning: unused doc comment
+  --> crates/fuhenspec-compat/tests/baremetal.rs:37:5
+   |
+37 | /     /// The allocator the harness installs: `fuhenalloc`, this workspace's
+38 | |     /// own global allocator.
+39 | |     ///
+40 | |     /// The pool is the 64 KiB reserved for `target_os = "none"`, except on the
+41 | |     /// boards whose RAM is smaller than that — the microbit has 16 KiB in
+42 | |     /// total — where the pool is 4 KiB, which is what the harness's own
+43 | |     /// fixtures need and what the board can hold alongside the stack.
+   | |_____-----------------------------------------------------------------^
+   |       |
+   |       rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+   = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `fuhenspec-compat` (test "baremetal") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s

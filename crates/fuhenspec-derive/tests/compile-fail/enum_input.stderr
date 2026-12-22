@@ -1,0 +1,8 @@
+error: `Versioned` derive only supports structs (sum-type payloads use the `Oneof` TLV envelope)
+  --> tests/compile-fail/enum_input.rs:7:1
+   |
+ 7 | / pub enum Bad {
+ 8 | |     A,
+ 9 | |     B,
+10 | | }
+   | |_^

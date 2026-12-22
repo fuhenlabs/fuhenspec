@@ -1,0 +1,13 @@
+[catalogue]
+language = "rust"
+date = "2026-12-10"
+
+[[target]]
+name = "armv7a-none-eabi"
+family = "bare-metal"
+verification = "cargo test -p <crate> --test baremetal --target <t>"
+
+[[target]]
+name = "armv7r-none-eabi"
+family = "bare-metal"
+verification = "cargo test -p <crate> --test baremetal --target <t>"

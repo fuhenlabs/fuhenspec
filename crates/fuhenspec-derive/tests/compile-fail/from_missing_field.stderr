@@ -1,0 +1,14 @@
+error[E0599]: no method named `_versioned_b` found for struct `Previous` in the current scope
+  --> tests/compile-fail/from_missing_field.rs:19:5
+   |
+11 | pub struct Previous {
+   | ------------------- method `_versioned_b` not found for this struct
+...
+19 |     b: u32,
+   |     ^
+   |
+help: there is a method `_versioned_a` with a similar name
+   |
+19 -     b: u32,
+19 +     _versioned_a: u32,
+   |

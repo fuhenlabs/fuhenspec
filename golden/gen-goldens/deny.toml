@@ -1,0 +1,21 @@
+# Local licence/advisories policy for this nested lock (D5, 2026-12-20;
+# re-pruned 2026-12-22 to the graph measured by cargo-deny 0.20.2).
+# Permissive licences admitted by 10-LICENSES; copyleft stays out.
+[licenses]
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"

@@ -1,0 +1,5 @@
+error: unknown `versioned` attribute; expected `api`, `version`, `accepts` or `from`
+ --> tests/compile-fail/unknown_attribute.rs:7:26
+  |
+7 | #[versioned(version = 1, nope = 2)]
+  |                          ^^^^

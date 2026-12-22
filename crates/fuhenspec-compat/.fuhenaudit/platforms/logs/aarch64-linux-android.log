@@ -1,0 +1,82 @@
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+
+  stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+info: checking for self-update (current version: 1.29.4)
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+   Compiling rand_core v0.10.1
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.1
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.4
+   Compiling num-traits v0.2.19
+   Compiling chacha20 v0.10.2
+   Compiling rand v0.10.3
+   Compiling rand_xorshift v0.5.0
+   Compiling unarray v0.1.4
+   Compiling bitflags v2.13.2
+   Compiling core_detect v1.0.0
+   Compiling regex-syntax v0.8.11
+   Compiling fuhenspec-compat v0.1.0 (/project/crates/fuhenspec-compat)
+   Compiling proptest v1.12.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.39s
+     Running unittests src/lib.rs (/target/aarch64-linux-android/debug/build/fuhenspec-compat/ea41105ae1e3fc0b/out/fuhenspec_compat-ea41105ae1e3fc0b)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/baremetal.rs (/target/aarch64-linux-android/debug/build/fuhenspec-compat/e41bd4481e6b7a14/out/baremetal-e41bd4481e6b7a14)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+     Running tests/canonical.rs (/target/aarch64-linux-android/debug/build/fuhenspec-compat/0f8c6a134c00dfe3/out/canonical-0f8c6a134c00dfe3)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+
+running 3 tests
+test decode_encode_is_the_identity_on_values ... ok
+test postcard_accepts_non_minimal_varints ... ok
+test strict_decode_is_not_a_canonicality_check ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/wire.rs (/target/aarch64-linux-android/debug/build/fuhenspec-compat/fe07e23bc48e7deb/out/wire-fe07e23bc48e7deb)
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+
+running 19 tests
+test command_output_wire_layout_is_pinned ... ok
+test command_wire_layout_is_pinned ... ok
+test envelope_decode_never_panics ... ok
+test golden_command_output_v1_decodes_and_matches_the_fixture ... ok
+test golden_command_v1_envelope_decodes_with_schema_v1 ... ok
+test golden_network_config_v1_envelope_decodes_with_schema_v1 ... ok
+test golden_network_payloads_decode_with_schema_v1 ... ok
+test golden_oneof_v1_decodes_and_matches_the_fixture ... ok
+test interface_round_trips_over_wire ... ok
+test network_wire_decode_is_strict_no_trailing_bytes ... ok
+test network_wire_decode_rejects_tampered_bytes_typed ... ok
+test network_wire_layout_is_pinned ... ok
+test oneof_wire_layout_is_pinned ... ok
+test payload_decode_never_panics ... ok
+test qos_round_trips_over_wire ... ok
+test route_table_round_trips_over_wire ... ok
+test schema_v1_wire_upgrades_to_v2 ... ok
+test snapshot_round_trips_over_wire ... ok
+test transport_round_trips_over_wire ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 78.70s
+
+   Doc-tests fuhenspec_compat
+linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: linker: Warning: "/android-ndk/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" unused DT entry: unknown processor-specific (type 0x70000001 arg 0x0) (ignoring)
+WARNING: No rustdoc doctest environment variable provided so doctests will be run in the same process
+
+running 1 test
+test crates/fuhenspec-compat/src/lib.rs - (line 14) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+all doctests ran in 0.29s; merged doctests compilation took 0.20s

@@ -1,0 +1,72 @@
+[package]
+name = "fuhenspec"
+version = "0.2.1"
+description = "Serde-only IPC and network contracts: `Command`/`CommandOutput` and the companion-API version contract, the additive-evolution `Versioned<T>` envelope, and network configuration, routing, transport, QoS and telemetry types. No transport or codec included."
+keywords = ["no_std", "serde", "ipc", "network", "protocol"]
+categories = ["network-programming", "no-std", "embedded", "encoding"]
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenspec"
+documentation = "https://docs.rs/fuhenspec"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+# Versions shared with the workspace (verified 2026-12-22).
+[dependencies]
+serde = { version = "1.0.230", default-features = false, features = ["derive", "alloc"] }
+# `Versioned` derive — proc-macro; syn/quote/proc-macro2
+# live ONLY in fuhenspec-derive (the generated code stays no_std).
+fuhenspec-derive = { path = "../fuhenspec-derive", version = "0.1.1" }
+
+[dev-dependencies]
+postcard = { version = "1.2.0", default-features = false, features = ["alloc"] }
+# The bare-metal harness (`tests/baremetal.rs`) installs the family's own
+# global allocator: it is the allocator this workspace audits on every target,
+# so the harness measures the same allocator the crates ship with. The path
+# crosses the workspace boundary on purpose (the catalog's settled mechanism).
+#
+# The dependency is scoped to `target_os = "none"` because that is the only
+# consumer it has: the library never installs a global allocator, and a hosted
+# build has no use for it. The scope is also what lets `cross` build this crate
+# —its container mounts this tree, and a path dependency that leaves the tree
+# cannot resolve there.
+[target.'cfg(target_os = "none")'.dev-dependencies]
+fuhenalloc-global = { path = "../../../fuhenalloc/crates/fuhenalloc-global" }
+
+# The harness on a target without compare-and-swap (thumbv6m) needs the
+# critical-section implementation the family's allocator selects there.
+[target.'cfg(not(target_has_atomic = "ptr"))'.dev-dependencies]
+critical-section = { version = "1.2.0", default-features = false, features = ["restore-state-bool"] }
+
+# The bare-metal harness is a program, not a libtest binary: a bare-metal
+# target has no test runner, so the harness *is* the program and it reports
+# its own result line. `harness = false` is what makes that possible.
+[[test]]
+name = "baremetal"
+path = "tests/baremetal.rs"
+harness = false
+
+[features]
+default = []
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+# The default build is the only combination, so nothing else is documented.
+features = []

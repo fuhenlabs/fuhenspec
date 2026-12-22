@@ -1,0 +1,20 @@
+# The FreeBSD KVM guest's sweep plan — the only measurement recorded with it.
+#
+# The native sweeps derive their jobs from the suite in .fuhenaudit/platforms;
+# this plan exists so the run inside the guest records the environment it ran in,
+# and so the chain never depends on the host's plan. The emulation fidelity and
+# the guest's toolchain are the facts worth recording; everything else matches
+# the native plan.
+
+[plan]
+network = true
+program = "cargo"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=1", "RAYON_NUM_THREADS=1"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+log_dir = ".fuhenaudit/platforms/logs"
+driver = "cargo"
+fidelity = "system-emulation"
+runtime = "freebsd-vm"

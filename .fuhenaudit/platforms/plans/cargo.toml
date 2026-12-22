@@ -1,0 +1,14 @@
+# The default plan: the hosted targets this workspace declares. Test runners
+# and linkers are environment facts of this machine, so they live in the
+# plan's env — a sweep is as assertive as its plan.
+
+[plan]
+network = true
+program = "cargo"
+args = []
+env = ["RUSTUP_TOOLCHAIN=stable", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc", "CC_i686_unknown_linux_gnu=gcc", "CFLAGS_i686_unknown_linux_gnu=-m32", "AR_i686_unknown_linux_gnu=ar"]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+log_dir = ".fuhenaudit/platforms/logs"
+requires = ["tool:cargo", "tool:musl-gcc"]

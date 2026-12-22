@@ -1,0 +1,13 @@
+# The spec plan: seL4, Hermit and Haiku — none of which ships a precompiled
+# core, so everything builds on nightly with build-std. The custom seL4 JSONs
+# resolve from the tree's declared dir_custom_platform_specs.
+
+[plan]
+network = true
+program = "cargo"
+env = ["RUSTUP_TOOLCHAIN=nightly", "RUSTFLAGS=-Zunstable-options", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6"]
+timeout = 3600
+expect = "success"
+on_failure = "continue"
+log_dir = ".fuhenaudit/platforms/logs"
+requires = ["tool:cargo"]

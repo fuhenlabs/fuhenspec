@@ -1,0 +1,5 @@
+error: `Versioned` does not support generic structs: a wire contract must be a concrete type
+ --> tests/compile-fail/generic_struct.rs:8:19
+  |
+8 | pub struct Generic<T> {
+  |                   ^^^

@@ -1,0 +1,243 @@
+# blocklist.toml — the family BLOCKLIST of the planning rule.
+#
+# This file is DATA, not code. The suite hardcodes no pattern, so a new
+# reference format — a planning id, a doc name, a protocol heading — is
+# added HERE, without touching a line of Rust. It travels with the suite
+# (`fquality-sync` copies every artifact except `quality.toml`, and
+# `quality-check` enforces the bytes), so every crate runs the same list.
+#
+# Entry shape (the same table a crate uses in its own `quality.toml`):
+#
+#   [[planning.patterns]]
+#   name = "short-label"          # shown in findings and in the report
+#   regex = '\bthing-[0-9]+\b'    # the suite's mini-regex subset:
+#                                 #   literals, \d \w \s \D \W \S, . \.,
+#                                 #   \b, classes [a-z] [^…], quantifiers
+#                                 #   ? * + {n} {n,} {n,m}, groups with |.
+#                                 # Single quotes keep the backslashes.
+#   enabled = true                # false documents an entry without running it
+#
+# A crate drops an entry with `[planning] excluded = ["name"]` in its own
+# `quality.toml` — crate-local policy, never synced. The finding then
+# disappears with NO error and NO warning, which is the point: a crate whose
+# plan is public may legitimately keep `F-ex-4` in its sources. The effective
+# report still prints the blocklist and the `excluded` list, so the removal
+# is visible even though the finding is not.
+#
+# For one value instead of a whole class, use `[planning] ignored` (a verbatim
+# literal THAT CONTAINS A DIGIT, e.g. "crate 0.2.0") or a `// [fq(ignore)]`
+# marker on the line directly above it. Both are documented in the suite
+# README.
+#
+# The defaults hunt leftovers of the plan lifecycle: they are normal while a
+# block is being implemented and forbidden once it is closed, because the
+# planning tree is internal and never ships with the published crate.
+
+# block/brick/task ids of the block-and-brick planning system.
+[[planning.patterns]]
+name = "block"
+regex = '\bblock-[0-9]{4}(-[A-Za-z0-9_-]+)?\b'
+enabled = true
+
+[[planning.patterns]]
+name = "brick"
+regex = '\bbrick-[0-9]{4}(-[A-Za-z0-9_-]+)?\b'
+enabled = true
+
+[[planning.patterns]]
+name = "task"
+regex = '\bT[0-9]{3}\b'
+enabled = true
+
+# Phase markers, Spanish AND English (`Bloque 2`, `Fase-1.5`, `phase 1-5`).
+[[planning.patterns]]
+name = "phase"
+regex = '\b(Fase|fase|Bloque|bloque|Punto|punto|Phase|phase|Block|block|Point|point)[ -][0-9]+([.-][0-9]+)*'
+enabled = true
+
+# Finding codes: `F-mr-3`, `A-004`, `B2.2`.
+[[planning.patterns]]
+name = "letter-code"
+regex = '\b[A-Z]-[a-z]+-[0-9]+([.-][0-9]+)*\b'
+enabled = true
+
+[[planning.patterns]]
+name = "letter-numbers"
+regex = '\b[A-Z]-[0-9]{2,}\b'
+enabled = true
+
+[[planning.patterns]]
+name = "letter-dotted"
+regex = '\b[A-Z][0-9]+\.[0-9]+\b'
+enabled = true
+
+# Bare numbers that are internal versions, section references, ranges or
+# dates. They flag on purpose, so a legitimate value (a licence, a version, an
+# IP) is listed VERBATIM in `[planning] ignored` and masked before matching.
+[[planning.patterns]]
+name = "dashed-number"
+regex = '\b[0-9]+-[0-9]+\b'
+enabled = true
+
+[[planning.patterns]]
+name = "version"
+regex = '\b[0-9]+\.[0-9]+(\.[0-9]+)?\b'
+enabled = true
+
+# The dead-planning marker of an unclosed task.
+[[planning.patterns]]
+name = "pending"
+regex = '\b(pending|Pending|PENDING|pendiente|Pendiente|PENDIENTE|pendientes|Pendientes|PENDIENTES)\b'
+enabled = true
+
+# Owner-decision hashes (`dec-` + 16 hex digits, either case).
+[[planning.patterns]]
+name = "decision"
+regex = '\bdec-[0-9a-fA-F]{16}\b'
+enabled = true
+
+# --- references to internal documentation --------------------------------
+# The planning tree and the family rules are internal: they are not
+# published with a crate, so a mention of them in a doc comment — or in
+# documentation that ships — points at nothing a consumer can read. These
+# entries have no digit requirement: a reference may be letters only
+# (a doc name), digits only (a bare section mark) or alphanumeric.
+
+# The family's internal rule document, with or without its `.md` suffix.
+[[planning.patterns]]
+name = "reasonix"
+regex = '\b(REASONIX|Reasonix|reasonix)(\.md)?\b'
+enabled = true
+
+# A bare section reference (`§7`, `§6.6`, `§6.4b`, `§9.3`) with no named
+# document in front of it. A reference that names its public source
+# (`spec §8.3`, `SKILL.md §2`) is legitimate and is escaped per value with
+# `[planning] ignored` or a `// [fq(ignore)]` marker.
+[[planning.patterns]]
+name = "section-ref"
+regex = '§[0-9]+([.,][0-9]+)*[a-z]?'
+enabled = true
+
+# Headings of the internal rule protocols.
+[[planning.patterns]]
+name = "protocol-ref"
+regex = '(REGLAS DE TRABAJO|PROTOCOLO DE VERIFICACI|PROTOCOLO DE (INICIO|USO PARA BENCHMARKS)|FILOSOF[IÍ]A)'
+enabled = true
+
+# Paths into the internal planning tree (`organization.md`, `nextp.md`,
+# `docs/planificacion-*/`, `pending-blocks/`, `completed-blocks/`). The rule
+# behind this entry: a file's documentation is
+# SELF-CONTAINED. Citing an outside document — `(see organization.md)`,
+# `(docs/planificacion-foo/)` — leaves the reader of the code with a pointer
+# they cannot follow, because the planning tree is internal and is not
+# published with the crate. If the missing datum matters, write it IN the
+# file; if it does not, delete the reference. Mentioning something external
+# is allowed only with the owner's explicit prior authorization and a clear
+# justification in the text itself (an audit, a verification result); the
+# crate-level escape is `[planning] excluded = ["internal-doc-ref"]`.
+[[planning.patterns]]
+name = "internal-doc-ref"
+regex = '(planificacion-[A-Za-z0-9_-]+/|(pending|completed)-blocks/|organization\.md|nextp\.md)'
+enabled = true
+
+# --- development meta-commentary -----------------------------------------
+# Comments a development agent writes ABOUT the process — an "owner
+# decision", a "family rule", what "the user" asked — are internal meta, not
+# facts about the code: they tell the reader of the crate nothing, and once
+# the work is closed they are stale. They are matched as PHRASES carrying a
+# process noun, never as bare words: `owner`, `family`, `agent` and `user`
+# are legitimate terms in the crates themselves (`owner/repo` forge syntax,
+# the `marker-family` model, an allocator's `owner`, `user-space`), so a
+# bare-word entry would flag correct code and force exclusions everywhere.
+# A crate whose domain genuinely uses one of these phrases retires the entry
+# with `[planning] excluded = ["owner-meta"]` (etc.) in its `quality.toml`.
+
+# An owner decision/gate/…: `owner decision`, `owner's gate`,
+# `decision del owner`, `owner contract`.
+[[planning.patterns]]
+name = "owner-meta"
+regex = '''(\b[Oo]wner[''’]?s?[ -](decision|decisi[oó]n|gate|contract|contrato|approval|review|policy|convention|standard|call|order|orden|ordered|approved|accepted|chose|wants|asked|mitigation|mitigaci[oó]n|intent|intenci[oó]n|wording|redacci[oó]n|preference|preferencia|directive|directriz|instruction|instrucci[oó]n|mandate|mandato|choice|elecci[oó]n|ruling|requirement|requisito)\b|\b(decision|decisi[oó]n|rule|regla|gate|contract|contrato|approval)[ -](of|by|per|del|de)[ -](the |el |la )?[Oo]wner\b)'''
+enabled = true
+
+# A family rule/standard/…: `family rule`, `the family`, `family's contract`.
+[[planning.patterns]]
+name = "family-meta"
+regex = '''(\b[Tt]he [Ff]amil(y|ies)\b|\b(l[ao]s? |una )familia\b|\b[Ff]amil(y|ies)[''’]?s?[ -](rule|rules|contract|policy|standard|convention|gate|decision|naming|lint|re-export|style|docs)\b|\bfamilia[ -](regla|contrato|pol[íi]tica|est[áa]ndar|convenci[oó]n|decisi[oó]n|estilo)\b)'''
+enabled = true
+
+# The developing agent: `the agent`, `agent decision`, `AI agent`.
+[[planning.patterns]]
+name = "agent-meta"
+regex = '''(\b[Tt]he [Aa]gent\b|\b(del|el|un) agente\b|\b[Aa]gent[''’]?s?[ -](decision|gate|contract|policy|rule|wrote|asked|wants|says)\b|\bagente[ -](decisi[oó]n|regla|contrato|pol[íi]tica|escribi[oó])\b|\b[Aa][Ii] agent\b)'''
+enabled = true
+
+# The person the agent serves: `user request`, `user decision`. The BARE word
+# `user` is deliberately NOT flagged: `user-space`, `end user` and "the
+# launching user" are real terms.
+[[planning.patterns]]
+name = "user-meta"
+regex = '''(\b[Uu]ser[''’]?s?[ -](request|asked|wants|decision|approval|instruction|mandate|gate)\b|\b(petici[oó]n|solicitud|orden|decisi[oó]n) del usuario\b)'''
+enabled = true
+
+# Chat-leak and chain-of-thought tells: the assistant talking about itself or
+# about the conversation instead of about the code. Narrow on purpose — the
+# generic filler adverbs of the public "AI tells" taxonomy are too vague for a
+# text rule, so only the unmistakable phrases are listed.
+[[planning.patterns]]
+name = "chat-leak"
+regex = '(\b[Aa][Ss] an [Aa][Ii]\b|\b[Ll]et me explain\b|\bhope this helps\b|\b[Cc]ertainly!|\b[Ii] apologize\b|\bcomo (una )?IA\b|\bd[eé]jame explicar\b|\bespero que (ayude|sirva)\b|\bme disculpo\b)'
+enabled = true
+
+# Numbered rules of an internal rulebook (`Regla 7`, `Regla 16`). Not a phase
+# marker (the `phase` entry only knows Fase/Bloque/Punto/Phase/Block/Point) and
+# not a `letter-*` code (those require a dash or a dot): the noun is `Regla`.
+[[planning.patterns]]
+name = "rule-ref"
+regex = '(\b[Rr]egla [0-9]+\b|\b[Rr]egla de [Oo]ro\b)'
+enabled = true
+
+# Numbered items of an internal review checklist (`RECTOR 4`, `RECTOR 6d`). The
+# same class as `rule-ref` with a different noun: `RECTOR <n>` points at an item
+# of a rulebook that is not published with the crate, and no other entry reaches
+# it — `rule-ref` knows only the noun `Regla`, and the `letter-*` codes require a
+# dash or a dot. The item NUMBER is what makes the bare noun safe to match:
+# `directory` carries the letters but never a space and a digit after them.
+[[planning.patterns]]
+name = "rector-ref"
+regex = '\b(RECTOR|Rector|rector) [0-9]+[a-z]?\b'
+enabled = true
+
+# Family artefacts that are NOT published with the crate, so a doc comment
+# pointing at one leaves the reader a pointer they cannot follow — the same
+# defect `internal-doc-ref` bans for the planning tree.
+[[planning.patterns]]
+name = "platforms-doc-ref"
+regex = 'PLATFORMS-TIERS\.md'
+enabled = true
+
+[[planning.patterns]]
+name = "family-doc-ref"
+regex = '(CAT[ÁA]LOGO DE CRATES|EVIDENCE\.md|VERIFICATIONS-TIERS\.md)'
+enabled = true
+
+# A path into the agent's own scratch tree (`.temporary/`): development
+# scaffolding, never shipped with the crate.
+[[planning.patterns]]
+name = "temporary-ref"
+regex = '\.temporary/'
+enabled = true
+
+# The planning rule's own template keys (the brick axes and headers). They are
+# uppercase identifiers, so they are language-neutral by construction.
+[[planning.patterns]]
+name = "planning-key"
+regex = '([A-Z]+-VERIFICATION|DATE-LAST|TASK-LIST)'
+enabled = true
+
+# Provenance claims: who or what produced the code or the comment. A published
+# crate makes no claims about its authors, and "not verified by a human" is
+# stale the moment it is written. Bilingual by design (EN + ES).
+[[planning.patterns]]
+name = "provenance"
+regex = '(\b[Hh]uman[ -]([Vv]erified|[Ww]ritten|[Aa]uthored|[Rr]eviewed)\b|\b[Bb]y a [Hh]uman\b|\b[Aa][Ii][ -]([Gg]enerated|[Ww]ritten|[Aa]uthored)\b|\b[Mm]achine-[Gg]enerated\b|\bpor (un |una )?humano\b|\bsin (revisi[oó]n|verificaci[oó]n) humana\b|\b([Hh]echo|[Cc]reado|[Ee]scrito|[Gg]enerado) por (la )?IA\b)'
+enabled = true
